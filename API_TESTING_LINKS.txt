@@ -1,0 +1,78 @@
+============================================================
+       SURVEY APP - API & ROUTING DOCUMENTATION
+============================================================
+
+BASE URL FRONTEND : http://localhost:3001
+BASE URL BACKEND  : http://localhost:8080/api
+
+------------------------------------------------------------
+1. FRONTEND ROUTES (Browser Testing)
+------------------------------------------------------------
+
+[Auth]
+- Register: http://localhost:3001/register
+- Login   : http://localhost:3001/login
+
+[Dashboard]
+- List Survey: http://localhost:3001/
+
+[Survey Builder]
+- Builder Editor: http://localhost:3001/survey/builder/{slug}
+  (Contoh: http://localhost:3001/survey/builder/my-first-survey)
+
+[Survey Response]
+- Mode Anonim  : http://localhost:3001/survey/response/{slug}/anonim
+- Mode Surveyor: http://localhost:3001/survey/response/{slug}/nama-surveyor
+  (Wajib login terlebih dahulu untuk mode Surveyor)
+
+[Analytics]
+- Lihat Hasil  : http://localhost:3001/survey/responses/view/{slug}
+
+------------------------------------------------------------
+2. BACKEND API ENDPOINTS
+------------------------------------------------------------
+
+[Auth]
+- POST http://localhost:8080/api/auth/register
+- POST http://localhost:8080/api/auth/login
+
+[Surveys]
+- GET  http://localhost:8080/api/surveys
+- POST http://localhost:8080/api/surveys
+- GET  http://localhost:8080/api/surveys/{slug}
+
+[Responses]
+- POST http://localhost:8080/api/surveys/{slug}/responses
+- GET  http://localhost:8080/api/surveys/{slug}/responses
+
+------------------------------------------------------------
+3. JSON RAW BODY EXAMPLES (Untuk Postman/Testing)
+------------------------------------------------------------
+
+[POST /auth/register]
+{
+  "username": "agoy",
+  "email": "agoy@example.com",
+  "password": "password123"
+}
+
+[POST /auth/login]
+{
+  "email": "agoy@example.com",
+  "password": "password123"
+}
+
+[POST /surveys]
+*Header Wajib: Authorization: Bearer {token}
+{
+  "slug": "survey-test-1",
+  "title": "Survey Kepuasan",
+  "json_definition": "{\"pages\":[{\"name\":\"page1\",\"elements\":[{\"type\":\"text\",\"name\":\"q1\",\"title\":\"Apa kabar?\"}]}]}"
+}
+
+[POST /surveys/{slug}/responses]
+*Header: Authorization: Bearer {token} (Opsional)
+{
+  "json_answers": "{\"q1\":\"Baik sekali\"}",
+  "respondent_name": "Surveyor Lapangan"
+}
